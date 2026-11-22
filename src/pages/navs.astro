@@ -19,7 +19,7 @@ interface Category { title: string; id: string; editUrl: string; groups: Group[]
 function slugify(t: string): string {
   return encodeURIComponent(t).replace(/%/g, '').toLowerCase();
 }
-// 提取去掉 www 的主机名：favicon 与域名备注共用
+// 提取去掉 www 的主机名，用于卡片域名备注
 function hostOf(url: string): string {
   try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; }
 }
@@ -449,10 +449,6 @@ const totalEntries = categories.reduce(
       transition: border-color 0.4s var(--ease-out), transform 0.4s var(--ease-out),
                   box-shadow 0.4s var(--ease-out);
     }
-    .bm-letter { position: relative; }
-    .bm-favicon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 20px; height: 20px; border-radius: 5px; opacity: 0; transition: opacity 0.3s var(--ease-out); }
-    .bm-letter.has-icon .bm-ch { display: none; }
-    .bm-letter.has-icon .bm-favicon { opacity: 1; }
     @media (hover: hover) {
       .bm:hover {
         border-color: var(--color-hairline-hover);
@@ -517,7 +513,6 @@ const totalEntries = categories.reduce(
         transform: none;
       }
     }
-    body[data-view="compact"] .bm-favicon { width: 16px; height: 16px; border-radius: 4px; }
     body[data-view="compact"] .bm-letter { width: 26px; height: 26px; font-size: 0.8rem; border-radius: 7px; }
     body[data-view="compact"] .bm-title { font-size: 0.8rem; }
     body[data-view="compact"] .bm-desc { font-size: 0.68rem; }
@@ -710,10 +705,7 @@ const totalEntries = categories.reduce(
                   <a class="bm" href={e.url} target="_blank" rel="noopener noreferrer"
                      data-search={`${e.title} ${e.url} ${e.desc} ${e.tags.join(' ')}`.toLowerCase()}
                      data-tags={e.tags.join(' ').toLowerCase()}>
-                    <span class="bm-letter" style={`background: hsl(${hostHue(e.url)}, 62%, 46%)`}>
-                      {hostOf(e.url) && <img class="bm-favicon" src={`https://icon.horse/icon/${hostOf(e.url)}`} data-alt={`https://favicon.cccyun.cc/${hostOf(e.url)}`} alt="" width="20" height="20" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.parentElement.classList.add('has-icon')" onerror="var a=this.getAttribute('data-alt');if(a){this.removeAttribute('data-alt');this.src=a;}else{this.remove();}" />}
-                      <span class="bm-ch">{hostLetter(e.url)}</span>
-                    </span>
+                    <span class="bm-letter" style={`background: hsl(${hostHue(e.url)}, 62%, 46%)`}>{hostLetter(e.url)}</span>
                     <span class="bm-body">
                       <span class="bm-title">{e.title}</span>
                       <span class="bm-desc" data-host={hostOf(e.url)}>
@@ -737,10 +729,7 @@ const totalEntries = categories.reduce(
                   <a class="bm" href={e.url} target="_blank" rel="noopener noreferrer"
                      data-search={`${e.title} ${e.url} ${e.desc} ${e.tags.join(' ')}`.toLowerCase()}
                      data-tags={e.tags.join(' ').toLowerCase()}>
-                    <span class="bm-letter" style={`background: hsl(${hostHue(e.url)}, 62%, 46%)`}>
-                      {hostOf(e.url) && <img class="bm-favicon" src={`https://icon.horse/icon/${hostOf(e.url)}`} data-alt={`https://favicon.cccyun.cc/${hostOf(e.url)}`} alt="" width="20" height="20" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.parentElement.classList.add('has-icon')" onerror="var a=this.getAttribute('data-alt');if(a){this.removeAttribute('data-alt');this.src=a;}else{this.remove();}" />}
-                      <span class="bm-ch">{hostLetter(e.url)}</span>
-                    </span>
+                    <span class="bm-letter" style={`background: hsl(${hostHue(e.url)}, 62%, 46%)`}>{hostLetter(e.url)}</span>
                     <span class="bm-body">
                       <span class="bm-title">{e.title}</span>
                       <span class="bm-desc" data-host={hostOf(e.url)}>
