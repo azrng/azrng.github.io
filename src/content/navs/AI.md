@@ -104,3 +104,10 @@ order: 10
 - [opendeep.wiki/microsoft/semantic-kernel](https://opendeep.wiki/microsoft/semantic-kernel)
 - [qoder-repo-wiki-export](https://github.com/Likhithsai2580/qoder-repo-wiki-export)
 - [深度维基 DeepWiki](https://deepwiki.com/)
+
+### 小红书创作
+- [Agent-Reach - 让 Agent 搜索小红书、X、YouTube、B站，收集热点和选题线索](https://github.com/Panniantong/Agent-Reach)
+- [xiaohongshu-ops-skill - 小红书运营助手：拆爆款、选题、创作、复盘](https://github.com/Xiangyu-CAS/xiaohongshu-ops-skill)
+- [xhs-visual-director-skill - 小红书视觉导演：封面设计、逐页视觉方案与图像提示词](https://github.com/ziguishian/xhs-visual-director-skill)
+- [baoyu-xhs-images - 把文章拆成小红书图文卡片（宝玉 baoyu-skills 系列）](https://github.com/JimLiu/baoyu-skills)
+- [xiaohongshu-mcp - 连接支持 MCP 的 AI 客户端，辅助完成小红书发布](https://github.com/xpzouying/xiaohongshu-mcp)
