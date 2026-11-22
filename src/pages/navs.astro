@@ -6,7 +6,7 @@
  * - 交互：前端搜索过滤、分类锚点导航、暗色切换（与主页共享 azrng-theme）
  */
 import { getCollection } from 'astro:content';
-import { parseEntry, parseGroup, autoTags, hostLetter, hostHue } from '../lib/navs';
+import { parseEntry, parseGroup, autoTags } from '../lib/navs';
 
 // 门面密码 SHA-256（占位密码 azrng2026，替换方法见 README）
 const PASSWORD_SHA256 = '59148f2558a4818936a7c87f928c51f1331c294503c6a184d6d7828c4b67e3db';
@@ -455,7 +455,6 @@ const totalEntries = categories.reduce(
         transform: translateY(-3px);
         box-shadow: var(--shadow-card);
       }
-      .bm:hover .bm-letter { transform: scale(1.08) rotate(-3deg); }
     }
     .bm-body { flex: 1 1 auto; min-width: 0; }
     .bm-title {
@@ -513,7 +512,6 @@ const totalEntries = categories.reduce(
         transform: none;
       }
     }
-    body[data-view="compact"] .bm-letter { width: 26px; height: 26px; font-size: 0.8rem; border-radius: 7px; }
     body[data-view="compact"] .bm-title { font-size: 0.8rem; }
     body[data-view="compact"] .bm-desc { font-size: 0.68rem; }
 
@@ -705,7 +703,6 @@ const totalEntries = categories.reduce(
                   <a class="bm" href={e.url} target="_blank" rel="noopener noreferrer"
                      data-search={`${e.title} ${e.url} ${e.desc} ${e.tags.join(' ')}`.toLowerCase()}
                      data-tags={e.tags.join(' ').toLowerCase()}>
-                    <span class="bm-letter" style={`background: hsl(${hostHue(e.url)}, 62%, 46%)`}>{hostLetter(e.url)}</span>
                     <span class="bm-body">
                       <span class="bm-title">{e.title}</span>
                       <span class="bm-desc" data-host={hostOf(e.url)}>
@@ -729,7 +726,6 @@ const totalEntries = categories.reduce(
                   <a class="bm" href={e.url} target="_blank" rel="noopener noreferrer"
                      data-search={`${e.title} ${e.url} ${e.desc} ${e.tags.join(' ')}`.toLowerCase()}
                      data-tags={e.tags.join(' ').toLowerCase()}>
-                    <span class="bm-letter" style={`background: hsl(${hostHue(e.url)}, 62%, 46%)`}>{hostLetter(e.url)}</span>
                     <span class="bm-body">
                       <span class="bm-title">{e.title}</span>
                       <span class="bm-desc" data-host={hostOf(e.url)}>
