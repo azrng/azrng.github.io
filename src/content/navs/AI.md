@@ -16,7 +16,7 @@ order: 10
 ### 中转与充值
 - [AI 模型价格查询 - GetCheapAI](https://www.getcheapai.com/zh-cn)
 - [Agnes](https://app.agnes-ai.com/)
-- [Chat](https://www.scnet.cn/ui/chatbot/2049297688444026881)
+- [scnet](https://www.scnet.cn/ui/chatbot/2049297688444026881)
 - [ChatGPT Plus代充](https://ai.iamshuaidi.com/chatgpt)
 - [Claude Code中国站 - 管理后台](https://www.88code.org/user-dashboard)
 - [New API](https://ooioo.work/dashboard/overview)
