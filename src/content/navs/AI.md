@@ -50,6 +50,7 @@ order: 10
 - [Microsoft Agent Framework 快速入门](https://learn.microsoft.com/zh-cn/agent-framework/tutorials/quick-start?pivots=programming-language-csharp)
 - [ai-agents-for-beginners](https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/README.md)
 - [深入理解 AI Agent](https://bojieli.github.io/ai-agent-book/)
+- [bojieli/ai-agent-book - 《深入理解 AI Agent》书籍源码](https://github.com/bojieli/ai-agent-book)
 
 ### RAG 与语义内核
 - [Chat LangChain New UI](https://chat.langchain.com/?threadId=76fb2d86-1769-452a-8045-2cd9901bd3ac)
