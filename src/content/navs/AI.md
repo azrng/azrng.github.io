@@ -77,6 +77,7 @@ order: 10
 - [OpenCowork](https://github.com/AIDotNet/OpenCowork)
 - [OpenSpec](https://github.com/Fission-AI/OpenSpec)
 - [Superpowers - Claude Skills 合集](https://github.com/obra/superpowers)
+- [ai-money-maker-handbook - AI 副业赚钱信息差与避坑经验合集](https://github.com/XiaomingX/ai-money-maker-handbook)
 - [ai-novel-generator](https://gitee.com/dabaiyun/ai-novel-generator)
 - [awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills)
 - [claude skills](https://github.com/anthropics/skills)
