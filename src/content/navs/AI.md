@@ -106,6 +106,7 @@ order: 10
 - [opendeep.wiki/microsoft/semantic-kernel](https://opendeep.wiki/microsoft/semantic-kernel)
 - [qoder-repo-wiki-export](https://github.com/Likhithsai2580/qoder-repo-wiki-export)
 - [深度维基 DeepWiki](https://deepwiki.com/)
+- [Graphify - 把代码库、文档、PDF、SQL 数据库整合成可交互的知识图谱](https://github.com/Graphify-Labs/graphify)
 
 ### 小红书创作
 - [Agent-Reach - 让 Agent 搜索小红书、X、YouTube、B站，收集热点和选题线索](https://github.com/Panniantong/Agent-Reach)
