@@ -34,6 +34,7 @@ order: 10
 ### AI 资讯
 - [AI 新闻资讯：今日 AI 热点与大模型动态精选 · AIHOT](https://aihot.virxact.com/)
 - [AI 流式响应查看器（自建）](https://azrng.github.io/sView/index.html)
+- [ai-tech-daily-news - 按天归档自动抓取的 AI 与科技新闻，可检索、去重、汇总、分析](https://github.com/ChenXplorer/ai-tech-daily-news)
 - [AIbase基地 - 让更多人看到未来 通往AGI之路](https://www.aibase.com/zh)
 - [Classroom · AI Launchpad](https://www.skool.com/ai-launchpad/classroom)
 - [Codex 雷达](https://codexradar.com/)
