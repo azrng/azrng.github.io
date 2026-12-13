@@ -16,8 +16,10 @@ export function parseEntry(line) {
   return { title: m[1].trim(), url: m[2], desc: rest.join(' ').trim(), tags };
 }
 
-/** URL → 自动标签：GitHub/Gitee 仓库主页或 releases 页识别为开源项目（无需手写 #开源） */
+/** URL → 自动标签：站内路径（/ 开头）识别为本站原创特效（无需手写 #原创）；GitHub/Gitee 仓库主页或 releases 页识别为开源项目（无需手写 #开源） */
 export function autoTags(url) {
+  // 以单个 / 开头 = 站内路径（//host 是协议相对外链，不在此列）
+  if (/^\/(?!\/)/.test(url)) return ['原创'];
   try {
     const u = new URL(url);
     if (u.hostname !== 'github.com' && u.hostname !== 'gitee.com') return [];

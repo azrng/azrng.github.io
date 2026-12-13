@@ -1,0 +1,180 @@
+---
+/**
+ * 特效总览页：/effects/
+ * 数据源：src/content/navs/特效.md 的条目（与导航站共用，加条目两处同步生效）
+ * 预览图约定：public/effects/<slug>/preview.webp|jpg|jpeg|png，放哪张显示哪张，没有则首字占位
+ */
+import { getCollection } from 'astro:content';
+import { existsSync } from 'node:fs';
+import { parseEntry, autoTags } from '../lib/navs';
+
+const PREVIEW_EXTS = ['webp', 'jpg', 'jpeg', 'png'];
+const cat = (await getCollection('navs')).find((c) => c.data.title === '特效');
+const items = (cat?.body ?? '')
+  .split('\n')
+  .map(parseEntry)
+  .filter((e): e is NonNullable<typeof e> => !!e && /^\/effects\//.test(e.url))
+  .map((e) => {
+    const slug = e.url.replace(/^\/effects\//, '').replace(/\/+$/, '');
+    const preview = PREVIEW_EXTS.map((ext) => `/effects/${slug}/preview.${ext}`).find((p) => existsSync('public' + p));
+    // 与导航站一致：md 手写标签合并 URL 自动标签（站内路径 → #原创）
+    return { ...e, slug, preview, tags: [...new Set([...e.tags, ...autoTags(e.url)])] };
+  });
+---
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>特效 · azrng</title>
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d141b;
+      --surface: #17212a;
+      --ink: #edf3f5;
+      --soft: #becbd3;
+      --muted: #a1b2bd;
+      --line: #35434e;
+      --accent: #6bdce1;
+      --tint: #19383e;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background:
+        radial-gradient(60rem 30rem at 85% -10%, rgb(107 220 225 / 7%), transparent 60%),
+        radial-gradient(50rem 26rem at -10% 110%, rgb(107 220 225 / 5%), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      font: 1rem/1.6 var(--sans);
+    }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .top-bar {
+      max-width: 72rem;
+      margin-inline: auto;
+      padding: 1.1rem clamp(1.25rem, 3vw, 2rem);
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .9375rem;
+      font-weight: 550;
+    }
+    .top-bar strong { font: 700 1.15rem/1 var(--mono); margin-right: .5rem; }
+    .top-bar a.home { color: var(--soft); padding: .35rem .7rem; border-radius: .5rem; }
+    .top-bar a.home:hover { background: var(--tint); color: var(--accent); }
+    .top-bar a.navs { margin-left: auto; color: var(--soft); padding: .35rem .7rem; border-radius: .5rem; }
+    .top-bar a.navs:hover { background: var(--tint); color: var(--accent); }
+
+    .hero {
+      max-width: 72rem;
+      margin-inline: auto;
+      padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2.25rem);
+    }
+    .hero h1 { margin: 0; font: 700 clamp(1.9rem, 4.5vw, 2.75rem)/1.25 var(--sans); letter-spacing: -.01em; }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero p { margin: .75rem 0 0; max-width: 46rem; color: var(--muted); font-size: 1.0625rem; }
+
+    .grid {
+      max-width: 72rem;
+      margin-inline: auto;
+      padding: 0 clamp(1.25rem, 3vw, 2rem) clamp(2.5rem, 6vw, 4.5rem);
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+      gap: clamp(1rem, 2.4vw, 1.75rem);
+    }
+    .fx-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--surface);
+      transition: border-color .2s, transform .2s;
+    }
+    .fx-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .fx-thumb { aspect-ratio: 16 / 9; overflow: hidden; background: var(--tint); }
+    .fx-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .fx-fallback {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      font: 650 3rem/1 var(--mono);
+      color: var(--accent);
+      background: linear-gradient(135deg, var(--tint), var(--surface));
+    }
+    .fx-body { padding: .9rem 1.1rem 1.1rem; display: flex; flex-direction: column; gap: .3rem; flex: 1; }
+    .fx-body h2 { margin: 0; font: 650 1.0625rem/1.45 var(--sans); }
+    .fx-body p { margin: 0; color: var(--muted); font-size: .875rem; line-height: 1.55; }
+    .fx-meta {
+      margin-top: auto;
+      padding-top: .5rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font: .8125rem/1.4 var(--mono);
+      color: var(--accent);
+    }
+    .fx-meta .open { margin-left: auto; color: var(--muted); }
+    .fx-card:hover .fx-meta .open { color: var(--accent); }
+
+    .footer {
+      max-width: 72rem;
+      margin-inline: auto;
+      padding: 0 clamp(1.25rem, 3vw, 2rem) 2.5rem;
+      color: var(--muted);
+      font-size: .875rem;
+      display: flex;
+      gap: 1rem;
+    }
+    .footer a:hover { color: var(--accent); }
+    .footer .sep { color: var(--line); }
+  </style>
+</head>
+<body>
+  <nav class="top-bar" aria-label="站点导航">
+    <strong>azrng</strong>
+    <a class="home" href="/">主页</a>
+    <a class="navs" href="/navs/">收藏</a>
+  </nav>
+
+  <header class="hero">
+    <h1>特效<em>实验室</em></h1>
+    <p>自建的互动特效与动画剧场，纯前端静态页面，点击卡片直接进入。</p>
+  </header>
+
+  <main class="grid">
+    {items.map((item) => (
+      <a class="fx-card" href={item.url} aria-label={'打开' + item.title}>
+        <div class="fx-thumb">
+          {item.preview
+            ? <img src={item.preview} alt={item.title + '预览'} loading="lazy" width="1440" height="810">
+            : <span class="fx-fallback" aria-hidden="true">{item.title.slice(0, 1)}</span>}
+        </div>
+        <div class="fx-body">
+          <h2>{item.title}</h2>
+          {item.desc && <p>{item.desc}</p>}
+          <div class="fx-meta">
+            {item.tags.map((t) => <span>#{t}</span>)}
+            <span class="open">打开 ↗</span>
+          </div>
+        </div>
+      </a>
+    ))}
+  </main>
+
+  <footer class="footer">
+    <a href="/navs/">收藏导航</a>
+    <span class="sep">·</span>
+    <a href="/">返回主页</a>
+  </footer>
+</body>
+</html>

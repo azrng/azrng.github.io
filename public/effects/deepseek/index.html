@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ecf1e5">
+  <title>大肥鱼 · DeepSeek 潮汐剧场</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./assets/three.min.js"></script>
+  <script defer src="./assets/characters.js"></script>
+  <script defer src="./src/ocean.js"></script>
+  <script defer src="./src/water-effects.js"></script>
+  <script defer src="./src/shoal.js"></script>
+  <script defer src="./src/whale.js"></script>
+  <script defer src="./src/stage.js"></script>
+  <script defer src="./src/experience.js"></script>
+</head>
+<body>
+  <main class="theatre" id="theatre" data-phase="loading" data-tone="light" aria-label="大肥鱼互动变身">
+    <canvas id="sea" aria-hidden="true"></canvas>
+    <canvas id="trace" aria-hidden="true"></canvas>
+    <img id="still" class="still" alt="" hidden>
+    <header class="masthead">
+      <div class="signature">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">deepseek</span>
+        <span class="brand-divider"></span>
+        <span class="edition">潮汐剧场</span>
+      </div>
+      <button class="demo-button" id="demo" type="button" disabled aria-pressed="false">
+        <span class="demo-icon" aria-hidden="true"></span><span id="demo-label">观看演示</span>
+      </button>
+    </header>
+
+    <section class="intro" aria-labelledby="title">
+      <p class="english-title" lang="en"><i class="ink-line" aria-hidden="true"></i><span id="chapter">Tidal Shift</span></p>
+      <h1 id="title">大肥鱼</h1>
+      <p class="instruction" id="instruction">长按入水，画圈引鱼，松手变身。</p>
+      <button class="dive-button" id="dive" type="button" aria-describedby="instruction" disabled>
+        <span class="hold-ring" aria-hidden="true"><span></span></span>
+        <span id="dive-label">长按潜水</span>
+      </button>
+    </section>
+
+    <div class="swim-guide" aria-hidden="true">
+      <span id="guide"></span>
+    </div>
+    <footer class="instruments" aria-label="演出进度">
+      <div class="energy" role="meter" aria-label="潮汐能量" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0">
+        <span>潮汐能量</span>
+        <span class="pearls" aria-hidden="true"></span>
+        <span class="energy-reading"><b id="energy-value">0</b> / 9</span>
+      </div>
+      <ol class="phases">
+        <li aria-current="step"><i></i>水面</li>
+        <li><i></i>潜游</li>
+        <li><i></i>出水</li>
+      </ol>
+      <div class="depth" role="group" aria-label="当前潜水深度">
+        <span class="depth-label">潜水深度</span>
+        <span class="depth-reading"><span id="depth-value">0.0</span><small>m</small></span>
+      </div>
+    </footer>
+    <p class="sr-only" id="stage-status" aria-live="polite"></p>
+    <noscript><p class="notice">打开浏览器的 JavaScript 即可进入潮汐剧场。</p></noscript>
+  </main>
+</body>
+</html>

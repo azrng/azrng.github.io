@@ -98,7 +98,8 @@ const totalEntries = categories.reduce((n, c) => n + c.count, 0);
       --gutter: clamp(1rem, 3vw, 2.75rem);
       --bar: 3.5rem;
       --field: 2.875rem;
-      scroll-padding-top: calc(var(--bar) + 1rem);
+      --tabs-bar: 2.5rem;
+      scroll-padding-top: calc(var(--bar) + var(--tabs-bar) + 1rem);
     }
     :root[data-theme='light'] {
       color-scheme: light;
@@ -203,6 +204,35 @@ const totalEntries = categories.reduce((n, c) => n + c.count, 0);
     .menu-toggle { display: none; }
     .menu-toggle[aria-expanded='true'], .view-toggle[aria-pressed='true'] { background: var(--tint); color: var(--accent); }
 
+    /* 分类标签栏：吸顶随顶栏，横向滚动，当前分类高亮与侧栏联动 */
+    .cat-tabs {
+      max-width: var(--page);
+      height: var(--tabs-bar);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+      display: flex;
+      align-items: center;
+      gap: .25rem;
+      overflow-x: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+    }
+    .cat-tabs::-webkit-scrollbar { display: none; }
+    .cat-tab {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .25rem .75rem;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 550;
+      color: var(--soft);
+    }
+    .cat-tab span { font: .75rem/1.4 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+    .cat-tab[aria-current='location'] { background: var(--tint); color: var(--accent); }
+    .cat-tab[aria-current='location'] span { color: inherit; }
+
     .layout {
       display: grid; grid-template-columns: 13rem minmax(0, 1fr); align-items: start;
       gap: clamp(2rem, 3.3vw, 3.25rem); max-width: var(--page); margin-inline: auto;
@@ -210,7 +240,7 @@ const totalEntries = categories.reduce((n, c) => n + c.count, 0);
     }
     .wrap { min-width: 0; }
     .sidebar {
-      position: sticky; top: calc(var(--bar) + 1rem); max-height: calc(100dvh - var(--bar) - 2rem);
+      position: sticky; top: calc(var(--bar) + var(--tabs-bar) + 1rem); max-height: calc(100dvh - var(--bar) - var(--tabs-bar) - 2rem);
       overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
       padding: .25rem 1rem .5rem .125rem; border-right: 1px solid var(--line);
     }
@@ -411,7 +441,7 @@ const totalEntries = categories.reduce((n, c) => n + c.count, 0);
     }
     .fab-top.show { visibility: visible; }
     @media (hover: hover) {
-      :is(.gh-link, .theme-toggle, .menu-toggle, .view-toggle, .sb-cat-link, .sb-toggle, .sb-group, .cat-edit, .fold-btn, .logout-btn, .fab-top):hover { background: var(--tint); color: var(--accent); }
+      :is(.gh-link, .theme-toggle, .menu-toggle, .view-toggle, .sb-cat-link, .sb-toggle, .sb-group, .cat-edit, .fold-btn, .logout-btn, .fab-top, .cat-tab):hover { background: var(--tint); color: var(--accent); }
       .top-home:hover strong, .bm-link:hover .bm-title { color: var(--accent); }
       .bm:hover { border-color: var(--accent); }
       .bm-tag:hover { text-decoration: underline; }
@@ -419,13 +449,13 @@ const totalEntries = categories.reduce((n, c) => n + c.count, 0);
     }
 
     @media (max-width: 59.99rem) {
-      :root { scroll-padding-top: calc(var(--bar) + var(--field) + 1.5rem); }
+      :root { scroll-padding-top: calc(var(--bar) + var(--tabs-bar) + var(--field) + 1.5rem); }
       .layout { display: block; padding-top: 1.25rem; }
       .menu-toggle { display: inline-flex; }
       .sidebar {
-        display: none; position: fixed; z-index: 35; top: calc(var(--bar) + .25rem);
+        display: none; position: fixed; z-index: 35; top: calc(var(--bar) + var(--tabs-bar) + .25rem);
         left: var(--gutter); right: var(--gutter); width: auto; max-width: 28rem; margin-left: auto;
-        max-height: calc(100dvh - var(--bar) - 1rem); padding: .875rem;
+        max-height: calc(100dvh - var(--bar) - var(--tabs-bar) - 1rem); padding: .875rem;
         border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); box-shadow: var(--shadow);
       }
       .sidebar.open { display: block; }
@@ -436,7 +466,7 @@ const totalEntries = categories.reduce((n, c) => n + c.count, 0);
       .search-box {
         position: sticky;
         z-index: 20;
-        top: var(--bar);
+        top: calc(var(--bar) + var(--tabs-bar));
         padding-block: .5rem;
         margin: .625rem 0 1rem;
         background: var(--bg);
@@ -483,6 +513,13 @@ const totalEntries = categories.reduce((n, c) => n + c.count, 0);
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         </button>
+      </nav>
+      <nav class="cat-tabs" aria-label="分类快速跳转">
+        {categories.map((c, index) => (
+          <a class="cat-tab" data-cat-tab={c.id} href={'#' + c.id} aria-current={index === 0 ? 'location' : undefined}>
+            {c.title}<span>{c.count}</span>
+          </a>
+        ))}
       </nav>
     </header>
 
@@ -567,7 +604,7 @@ const totalEntries = categories.reduce((n, c) => n + c.count, 0);
                           {description && <span class="bm-desc">{description}</span>}
                         </a>
                         <div class="bm-meta">
-                          {host && <span class="bm-host">{host}</span>}
+                          <span class="bm-host">{host || '本地'}</span>
                           {e.tags.map((t) => <button type="button" class="bm-tag" data-tag={t.toLowerCase()} aria-pressed="false" title={'按 #' + t + ' 筛选'}>#{t}</button>)}
                         </div>
                       </li>
@@ -674,8 +711,11 @@ const totalEntries = categories.reduce((n, c) => n + c.count, 0);
       const total = document.getElementById('pageMeta')!.dataset.total;
       const cats = Array.from(document.querySelectorAll<HTMLElement>('.cat[data-cat]'), (el) => {
         const row = document.getElementById('nav-' + el.id)!;
+        const tab = document.querySelector<HTMLAnchorElement>('.cat-tab[data-cat-tab="' + el.id + '"]')!;
         return {
           el, row,
+          tab,
+          tabCount: tab.querySelector<HTMLElement>('span')!,
           link: row.querySelector<HTMLAnchorElement>('.sb-cat-link')!,
           toggle: row.querySelector<HTMLButtonElement>('.sb-toggle'),
           panel: document.getElementById('groups-' + el.id),
@@ -709,9 +749,11 @@ const totalEntries = categories.reduce((n, c) => n + c.count, 0);
         if (category === activeCategory) return;
         activeCategory?.row.classList.remove('current');
         activeCategory?.link.removeAttribute('aria-current');
+        activeCategory?.tab.removeAttribute('aria-current');
         activeCategory = category;
         category?.row.classList.add('current');
         category?.link.setAttribute('aria-current', 'location');
+        category?.tab.setAttribute('aria-current', 'location');
         showGroups(category);
       }
 
@@ -756,6 +798,13 @@ const totalEntries = categories.reduce((n, c) => n + c.count, 0);
           }
         }
         syncLocation();
+      }
+      // 清除服务端渲染的初始高亮，当前分类交由 syncLocation 按实际滚动位置标记
+      // （否则浏览器恢复滚动位置后，首个分类的高亮残留，出现双高亮）
+      for (const c of cats) {
+        c.row.classList.remove('current');
+        c.link.removeAttribute('aria-current');
+        c.tab.removeAttribute('aria-current');
       }
       observeLocation();
       window.addEventListener('resize', observeLocation);
@@ -817,10 +866,11 @@ const totalEntries = categories.reduce((n, c) => n + c.count, 0);
             if (g.link) g.link.hidden = g.el.hidden;
             catHits += groupHits;
           }
-          c.el.hidden = c.row.hidden = catHits === 0;
+          c.el.hidden = c.row.hidden = c.tab.hidden = catHits === 0;
           if (c.toggle) c.toggle.hidden = !c.groups.some((g) => g.link && !g.el.hidden);
           c.count.textContent = catHits + ' 条';
           c.sideCount.textContent = String(catHits);
+          c.tabCount.textContent = String(catHits);
           hits += catHits;
         }
         recentCat.hidden = !!query || !recentGrid.childElementCount;
