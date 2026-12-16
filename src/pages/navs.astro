@@ -6,56 +6,83 @@
  * - 交互：前端搜索过滤、分类锚点导航、暗色切换（与主页共享 azrng-theme）
  */
 import { getCollection } from 'astro:content';
-import { parseEntry, parseGroup, autoTags } from '../lib/navs';
+import { parseEntry, parseHeading, autoTags } from '../lib/navs';
+import NavSection from '../components/NavSection.astro';
 
 // 门面密码 SHA-256（占位密码 azrng2026，替换方法见 README）
 const PASSWORD_SHA256 = '59148f2558a4818936a7c87f928c51f1331c294503c6a184d6d7828c4b67e3db';
 
 interface Entry { title: string; url: string; desc: string; tags: string[] }
-interface Group { name: string; entries: Entry[] }
-interface Category { title: string; id: string; editUrl: string; groups: Group[]; count: number }
+/** 分组小节：`###`(3) / `####`(4) / `#####`(5) 逐层嵌套；id 为锚点，entries 是本级自有条目 */
+interface Section { name: string; level: number; id: string; entries: Entry[]; children: Section[]; count: number }
+interface Category { title: string; id: string; editUrl: string; sections: Section[]; count: number }
 
 // ===== 构建期：md → 分类结构 =====
 function slugify(t: string): string {
   return encodeURIComponent(t).replace(/%/g, '').toLowerCase();
 }
-// 提取去掉 www 的主机名，用于卡片域名备注
-function hostOf(url: string): string {
-  try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; }
-}
 
 const REPO_URL = 'https://github.com/azrng/azrng.github.io';
+
+/** md → 层级树：`###`/`####`/`#####` 按出现顺序与 `#` 数缩进成树，条目挂在最近的标题下 */
+function buildTree(catId: string, body: string): Section[] {
+  interface Node { name: string; level: number; id: string; entries: Entry[]; children: Node[] }
+  const mk = (name: string, level: number, id: string): Node => ({ name, level, id, entries: [], children: [] });
+  const roots: Node[] = [];
+  const stack: Node[] = [];
+  let loose: Node | null = null; // 首个标题之前的条目，无分组名
+  for (const raw of body.split('\n')) {
+    const h = parseHeading(raw);
+    if (h) {
+      while (stack.length && stack[stack.length - 1].level >= h.level) stack.pop();
+      const parent = stack[stack.length - 1];
+      const node = mk(h.name, h.level, catId + '--' + slugify(h.name));
+      (parent ? parent.children : roots).push(node);
+      stack.push(node);
+      continue;
+    }
+    const e = parseEntry(raw);
+    if (!e) continue;
+    const target = stack.length ? stack[stack.length - 1] : (loose ??= mk('', 2, ''));
+    // 手写 #标签 与 URL 自动标签（如 GitHub/Gitee 仓库 → #开源）合并去重
+    target.entries.push({ ...e, tags: [...new Set([...e.tags, ...autoTags(e.url)])] });
+  }
+  if (loose) roots.unshift(loose);
+  const size = (n: Node) => n.entries.length + n.children.reduce((s, k) => s + size(k), 0);
+  // 丢掉整棵子树都空的标题；id 去重（同名同级标题极少，追加序号避免锚点撞车）
+  const seen = new Set<string>();
+  const clean = (n: Node): Section | null => {
+    const count = size(n);
+    if (!count) return null;
+    let id = n.id;
+    if (id) { let k = 2; while (seen.has(id)) id = n.id + '-' + k++; seen.add(id); }
+    return { name: n.name, level: n.level, id, entries: n.entries, children: n.children.map(clean).filter(Boolean) as Section[], count };
+  };
+  return roots.map(clean).filter(Boolean) as Section[];
+}
+
+/** 深度优先拍平（= 文档顺序），供侧栏分组列表 */
+function flatSections(sections: Section[], out: Section[] = []): Section[] {
+  for (const s of sections) { if (s.name) out.push(s); flatSections(s.children, out); }
+  return out;
+}
 
 const categories: Category[] = (await getCollection('navs'))
   .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title, 'zh'))
   .map((f) => {
-    const groups: Group[] = [];
-    let current: Group = { name: '', entries: [] };
-    for (const raw of f.body.split('\n')) {
-      const g = parseGroup(raw);
-      if (g !== null) {
-        if (current.entries.length || current.name) groups.push(current);
-        current = { name: g, entries: [] };
-        continue;
-      }
-      const e = parseEntry(raw);
-      if (e) {
-        // 手写 #标签 与 URL 自动标签（如 GitHub/Gitee 仓库 → #开源）合并去重
-        current.entries.push({ ...e, tags: [...new Set([...e.tags, ...autoTags(e.url)])] });
-      }
-    }
-    if (current.entries.length) groups.push(current);
+    const id = slugify(f.data.title);
+    const sections = buildTree(id, f.body);
     // filePath 形如 src/content/navs/工具.md（相对仓库根），去掉前缀拼 GitHub 编辑链接
     const rel = (f.filePath ?? `${f.id}.md`).replace(/^\.?\/?(src\/content\/navs\/)?/, '');
     return {
       title: f.data.title,
-      id: slugify(f.data.title),
+      id,
       editUrl: `${REPO_URL}/edit/main/src/content/navs/${encodeURIComponent(rel)}`,
-      groups,
-      count: groups.reduce((n, g) => n + g.entries.length, 0),
+      sections,
+      count: sections.reduce((n, s) => n + s.count, 0),
     };
   })
-  .filter((c) => c.groups.length > 0);
+  .filter((c) => c.sections.length > 0);
 
 const totalEntries = categories.reduce((n, c) => n + c.count, 0);
 ---
@@ -255,13 +282,18 @@ const totalEntries = categories.reduce((n, c) => n + c.count, 0);
     .sb-groups { margin: 1rem 0 0; padding: 1rem .15rem 0; border-top: 1px solid var(--line); }
     .sb-groups h3 { margin: 0 .5rem .5rem; }
     .sb-group {
-      display: block;
-      padding: .3rem .65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .4rem;
+      padding-block: .3rem;
+      padding-inline: calc(.65rem + var(--sb-depth, 0) * .65rem) .65rem;
       border-left: 2px solid var(--line);
       font-size: .875rem;
       color: var(--soft);
       overflow-wrap: anywhere;
     }
+    .sb-gcount { font: .75rem/1.4 var(--mono); color: var(--muted); }
     .sb-group[aria-current='location'] { border-color: var(--accent); color: var(--accent); font-weight: 650; }
     .sb-empty { font-size: .875rem; color: var(--muted); padding: .5rem; }
 
@@ -312,6 +344,7 @@ const totalEntries = categories.reduce((n, c) => n + c.count, 0);
     .cat-edit svg { width: 1rem; height: 1rem; }
     .group, #recentGrid { margin-top: 1.25rem; }
     .group + .group { margin-top: 1.625rem; }
+    .group .group { margin-top: 1.125rem; }
     .group-label {
       display: flex;
       align-items: center;
@@ -329,6 +362,11 @@ const totalEntries = categories.reduce((n, c) => n + c.count, 0);
       border-radius: 2px;
       background: var(--accent);
     }
+    .lv-4 > .group-label { font-size: 1rem; color: var(--soft); margin-left: 1rem; }
+    .lv-4 > .group-label::before { background: var(--line); }
+    .lv-5 > .group-label { font-size: .9375rem; color: var(--muted); margin-left: 2rem; }
+    .lv-5 > .group-label::before { display: none; }
+    .group-count { color: var(--muted); font: 400 .8125rem/1.5 var(--mono); }
 
     /* 书签的名称、说明与来源可以独立换行。标签是链接的同级按钮。 */
     .grid {
@@ -495,7 +533,7 @@ const totalEntries = categories.reduce((n, c) => n + c.count, 0);
               <a class="sb-cat-link" href={'#' + c.id} aria-current={index === 0 ? 'location' : undefined}>
                 {c.title}<span class="sb-count">{c.count}</span>
               </a>
-              {c.groups.some((g) => g.name) && (
+              {c.sections.length > 0 && (
                 <button type="button" class="sb-toggle" aria-controls={'groups-' + c.id} aria-expanded={index === 0 ? 'true' : 'false'}
                         aria-label={'展开或收起' + c.title + '分组'} title={'展开或收起' + c.title + '分组'}></button>
               )}
@@ -503,14 +541,15 @@ const totalEntries = categories.reduce((n, c) => n + c.count, 0);
           ))}
         </div>
         {categories.map((c, index) => (
-          c.groups.some((g) => g.name) && (
+          c.sections.some((s) => s.name) && (
             <section class="sb-groups" id={'groups-' + c.id} hidden={index !== 0}>
               <h3>{c.title}分组</h3>
               <div class="sb-group-list">
-                {c.groups.filter((g) => g.name).map((g) => {
-                  const id = c.id + '--' + slugify(g.name);
-                  return <a class="sb-group" id={'jump-' + id} href={'#' + id}>{g.name}</a>;
-                })}
+                {flatSections(c.sections).map((g) => (
+                  <a class="sb-group" id={'jump-' + g.id} href={'#' + g.id} style={`--sb-depth: ${g.level - 3}`}>
+                    {g.name}<span class="sb-gcount">{g.count}</span>
+                  </a>
+                ))}
               </div>
             </section>
           )
@@ -552,33 +591,7 @@ const totalEntries = categories.reduce((n, c) => n + c.count, 0);
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
               </a>
             </h2>
-            {c.groups.map((g) => (
-              <div class="group" id={g.name ? c.id + '--' + slugify(g.name) : undefined} data-group tabindex="-1">
-                {g.name && <h3 class="group-label">{g.name}</h3>}
-                <ul class:list={['grid', {collapsed: g.entries.length > 24}]} data-grid role="list">
-                  {g.entries.map((e) => {
-                    const [name, ...details] = e.title.split(' - ');
-                    const description = [details.join(' - '), e.desc].filter(Boolean).join(' · ');
-                    const host = hostOf(e.url);
-                    return (
-                      <li class="bm" data-search={[e.title, e.url, e.desc, ...e.tags].join(' ').toLowerCase()} data-tags={e.tags.join(' ').toLowerCase()}>
-                        <a class="bm-link" href={e.url} target="_blank" rel="noopener noreferrer">
-                          <span class="bm-title">{name || host || e.url}</span>
-                          {description && <span class="bm-desc">{description}</span>}
-                        </a>
-                        <div class="bm-meta">
-                          {host && <span class="bm-host">{host}</span>}
-                          {e.tags.map((t) => <button type="button" class="bm-tag" data-tag={t.toLowerCase()} aria-pressed="false" title={'按 #' + t + ' 筛选'}>#{t}</button>)}
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
-                {g.entries.length > 24 && (
-                  <button type="button" class="fold-btn" data-fold aria-expanded="false">显示全部 {g.entries.length} 条</button>
-                )}
-              </div>
-            ))}
+            {c.sections.map((s) => <NavSection section={s} />)}
           </section>
         ))}
 
@@ -681,15 +694,23 @@ const totalEntries = categories.reduce((n, c) => n + c.count, 0);
           panel: document.getElementById('groups-' + el.id),
           sideCount: row.querySelector<HTMLElement>('.sb-count')!,
           count: el.querySelector<HTMLElement>('.cat-count')!,
+          // [data-group] 按文档顺序（父在前、子树连续）；own 只收本级网格的卡片，嵌套卡片归子分组
           groups: Array.from(el.querySelectorAll<HTMLElement>('[data-group]'), (group) => ({
             el: group,
             link: group.id ? document.getElementById('jump-' + group.id) : null,
-            items: Array.from(group.querySelectorAll<HTMLElement>('.bm'), (card) => ({
+            own: Array.from(group.querySelectorAll<HTMLElement>(':scope > [data-grid] > .bm'), (card) => ({
               card, text: card.dataset.search || '', tags: (card.dataset.tags || '').split(' ').filter(Boolean)
-            }))
+            })),
+            children: Array.from(group.querySelectorAll<HTMLElement>(':scope > .group')),
+            hits: 0, sub: 0, childRecs: [] as any[]
           }))
         };
       });
+      // 子分组元素 → 记录引用，搜索时自底向上汇总子树命中
+      for (const c of cats) {
+        const byEl = new Map(c.groups.map((g) => [g.el, g]));
+        for (const g of c.groups) g.childRecs = g.children.map((el2) => byEl.get(el2)!).filter(Boolean);
+      }
 
       // 分类链接跳到正文；旁边的展开按钮可单独查看该分类的分组。
       type CategoryNav = (typeof cats)[number];
@@ -805,17 +826,20 @@ const totalEntries = categories.reduce((n, c) => n + c.count, 0);
         let hits = 0;
         for (const c of cats) {
           let catHits = 0;
-          for (const g of c.groups) {
-            let groupHits = 0;
-            for (const item of g.items) {
+          // groups 是文档顺序（父在前、子树紧随其后），逆序遍历保证算父级时子级 sub 已定
+          for (let i = c.groups.length - 1; i >= 0; i--) {
+            const g = c.groups[i];
+            let ownHits = 0;
+            for (const item of g.own) {
               const match = tag === null ? item.text.includes(query) : item.tags.includes(tag);
               item.card.hidden = !match;
-              if (match) groupHits++;
+              if (match) ownHits++;
             }
-            g.el.hidden = groupHits === 0;
+            g.sub = ownHits + g.childRecs.reduce((n, k) => n + k.sub, 0);
+            g.el.hidden = g.sub === 0;
             g.el.classList.toggle('searching', !!query);
             if (g.link) g.link.hidden = g.el.hidden;
-            catHits += groupHits;
+            catHits += ownHits; // 每张卡片只属于一个分组的 own，累加不重复
           }
           c.el.hidden = c.row.hidden = catHits === 0;
           if (c.toggle) c.toggle.hidden = !c.groups.some((g) => g.link && !g.el.hidden);

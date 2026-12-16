@@ -30,8 +30,16 @@ export function autoTags(url) {
   }
 }
 
-/** 从 “### 名称” 分组行取分组名（兼容 CRLF 行尾） */
-export function parseGroup(line) {
-  const m = line.match(/^###\s+(.+?)\s*$/);
-  return m ? m[1].trim() : null;
+/**
+ * 从标题行取层级与名称：`###` 子分组 / `####` 四级 / `#####` 五级；非标题返回 null。
+ * 更深的 `######` 不被识别，会连同其后条目并入最近的上一级分组。
+ */
+export function parseHeading(line) {
+  const m = line.match(/^(#{3,5})\s+(.+?)\s*$/);
+  return m ? { level: m[1].length, name: m[2].trim() } : null;
+}
+
+/** 提取去掉 www 的主机名，用于卡片域名备注 */
+export function hostOf(url) {
+  try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; }
 }
