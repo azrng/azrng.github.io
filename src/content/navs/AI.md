@@ -25,6 +25,16 @@ order: 10
 - [前端样式Build | Google AI Studio](https://aistudio.google.com/apps)
 - [用户画像](https://ai.newlifex.com/chat/7447948200473841664)
 - [OpenCowork - 开源 Claude Cowork（Win/macOS/Linux，C# + Avalonia）](https://github.com/AIDotNet/OpenCowork)
+- [Bringing Old Photo Back to Life (CVPR 2020 oral)](https://github.com/microsoft/Bringing-Old-Photos-Back-to-Life)
+- [Free AI Profile Picture Maker & Editor - Pro Photos & PFPs](http://pfpmaker.com/)
+- [Ostagram - 图片风格转换](https://www.ostagram.me/static_pages/lenta?locale=cn)
+- [Stable Diffusion AI 官网 - 免费在线文生图与 AI 图片编辑，无次数限制](https://stabledifffusion.com/zh)
+- [Token AI 🤖](https://token-ai.cn/sora-hub)
+- [deepart](https://deepart.io/hire/)
+- [image or video to cartoon| 图片视频卡通化](https://github.com/wangsrGit119/cartoon-media)
+- [图片上色](https://demos.algorithmia.com/colorize-photos/)
+- [图片转油画](http://textify.it/)
+- [线稿上色](https://paintschainer.preferred.tech/index_zh.html)
 
 ### 文档分析
 - [OpenDeepWiki](https://opendeep.wiki/)
