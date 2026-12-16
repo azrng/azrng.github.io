@@ -31,11 +31,11 @@ export function autoTags(url) {
 }
 
 /**
- * 从标题行取层级与名称：`###` 子分组 / `####` 四级 / `#####` 五级；非标题返回 null。
- * 更深的 `######` 不被识别，会连同其后条目并入最近的上一级分组。
+ * 从标题行取层级与名称：`###`~`######` 渲染为 h3~h6；非标题返回 null。
+ * 再深的 `#######` 不被识别，会连同其后条目并入最近的上一级分组。
  */
 export function parseHeading(line) {
-  const m = line.match(/^(#{3,5})\s+(.+?)\s*$/);
+  const m = line.match(/^(#{3,6})\s+(.+?)\s*$/);
   return m ? { level: m[1].length, name: m[2].trim() } : null;
 }
 

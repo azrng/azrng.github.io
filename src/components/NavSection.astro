@@ -1,7 +1,7 @@
 ---
 /**
- * 递归渲染一个分组小节（`###` / `####` / `#####`）：本级标题 + 本级条目网格 + 嵌套子分组。
- * level 决定标题标签与缩进；折叠阈值只对条目网格生效，子分组始终展开。
+ * 递归渲染一个分组小节（`###`~`######`）：本级标题 + 本级条目网格 + 嵌套子分组。
+ * level 决定标题标签（h3~h6）与缩进；折叠阈值只对条目网格生效，子分组始终展开。
  */
 import { hostOf } from '../lib/navs';
 import NavSection from './NavSection.astro';
@@ -10,10 +10,10 @@ interface Entry { title: string; url: string; desc: string; tags: string[] }
 interface Section { name: string; level: number; id: string; entries: Entry[]; children: Section[]; count: number }
 
 const s = Astro.props.section as Section;
-// 标题标签按层级取 h3/h4/h5，保证文档大纲顺序正确
-const Tag = (['h3', 'h4', 'h5'] as const)[Math.min(Math.max(s.level, 3), 5) - 3];
+// 标题标签按层级取 h3~h6，保证文档大纲顺序正确
+const Tag = (['h3', 'h4', 'h5', 'h6'] as const)[Math.min(Math.max(s.level, 3), 6) - 3];
 ---
-<div class:list={['group', `lv-${Math.min(s.level, 5)}`]} id={s.id || undefined} data-group data-level={s.level} tabindex="-1">
+<div class:list={['group', `lv-${Math.min(s.level, 6)}`]} id={s.id || undefined} data-group data-level={s.level} tabindex="-1">
   {s.name && <Tag class="group-label"><bdi>{s.name}</bdi><span class="group-count">{s.count}</span></Tag>}
   {s.entries.length > 0 && (
     <ul class:list={['grid', { collapsed: s.entries.length > 24 }]} data-grid role="list">
