@@ -32,6 +32,7 @@ order: 10
 - [Token AI 🤖](https://token-ai.cn/sora-hub)
 - [deepart](https://deepart.io/hire/)
 - [image or video to cartoon| 图片视频卡通化](https://github.com/wangsrGit119/cartoon-media)
+- [Toonflow - 开源 AI 短剧/漫剧创作平台：无限画布写剧本分镜、3D 白模预演、按镜头生成图像与视频，可本地部署自选模型](https://github.com/HBAI-Ltd/Toonflow-app)
 - [图片上色](https://demos.algorithmia.com/colorize-photos/)
 - [图片转油画](http://textify.it/)
 - [线稿上色](https://paintschainer.preferred.tech/index_zh.html)
