@@ -1,6 +1,6 @@
 ---
 title: "服务器与Linux"
-order: 2
+order: 4
 ---
 
 ### 服务器与运维
@@ -38,6 +38,8 @@ order: 2
 - [自动化编排工具Terraform介绍](https://mp.weixin.qq.com/s/VuM3Om3QLPc0MMDgQwiozA)
 - [证书自动申请使用Certes(](https://github.com/fszlin/certes)
 - [追逐时光者 - 博客园](https://www.cnblogs.com/Can-daydayup)
+- [Just a moment...](https://one.dash.cloudflare.com/)
+- [好物分享之一个非常棒的堡垒机](https://mp.weixin.qq.com/s/75NKcCxDNHG6TAYmJ4jVsA)
 
 ### Linux
 - [1Panel - 现代化、开源的 Linux 服务器运维管理面板](https://1panel.cn/)
