@@ -15,6 +15,7 @@ order: 13
 - [Claude Plugins](https://claude.com/plugins/)
 - [claude-plugins-official](https://github.com/anthropics/claude-plugins-official)
 - [OpenSpec - 规范驱动的 AI 编码工作流](https://github.com/Fission-AI/OpenSpec)
+- [curl -fsSL](https://skillhub-1388575217.cos.ap-guangzhou.myqcloud.com/install/install.sh)
 
 ### 开发向 Skills
 - [skills-pua - 用大厂 PUA 话术逼 Agent 穷尽方案再放弃（含调试方法论/主动性强迫）](https://github.com/tanweai/pua)
