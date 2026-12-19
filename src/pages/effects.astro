@@ -91,15 +91,42 @@ const items = (cat?.body ?? '')
       gap: clamp(1rem, 2.4vw, 1.75rem);
     }
     .fx-card {
+      --mx: 50%;
+      --my: 50%;
+      --rx: 0deg;
+      --ry: 0deg;
+      --lift: 0px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      position: relative;
+      isolation: isolate;
       border: 1px solid var(--line);
       border-radius: 1rem;
       background: var(--surface);
-      transition: border-color .2s, transform .2s;
+      transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, var(--lift), 0);
+      transform-style: preserve-3d;
+      transition: border-color .2s, transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+      will-change: transform;
     }
-    .fx-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .fx-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(18rem circle at var(--mx) var(--my), rgb(107 220 225 / 18%), transparent 68%);
+      opacity: 0;
+      transition: opacity .35s;
+      mix-blend-mode: screen;
+    }
+    .fx-card > * { position: relative; z-index: 1; }
+    .fx-card:hover {
+      --lift: -3px;
+      border-color: var(--accent);
+      box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 18%);
+    }
+    .fx-card:hover::before { opacity: 1; }
     .fx-thumb { aspect-ratio: 16 / 9; overflow: hidden; background: var(--tint); }
     .fx-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .fx-fallback {
@@ -125,6 +152,13 @@ const items = (cat?.body ?? '')
     }
     .fx-meta .open { margin-left: auto; color: var(--muted); }
     .fx-card:hover .fx-meta .open { color: var(--accent); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fx-card,
+      .fx-card::before { transition: none; }
+      .fx-card { transform: none; }
+      .fx-card:hover { --lift: 0px; box-shadow: none; }
+    }
 
     .footer {
       max-width: 72rem;
@@ -176,5 +210,44 @@ const items = (cat?.body ?? '')
     <span class="sep">·</span>
     <a href="/">返回主页</a>
   </footer>
+
+  <script>
+    const cards = document.querySelectorAll('.fx-card');
+    const pointerFx = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+      && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (pointerFx) {
+      cards.forEach((card) => {
+        let frame = 0;
+        let point;
+
+        const paint = () => {
+          frame = 0;
+          if (!point) return;
+          const bounds = card.getBoundingClientRect();
+          const x = point.clientX - bounds.left;
+          const y = point.clientY - bounds.top;
+          const rx = ((y / bounds.height) - .5) * -5;
+          const ry = ((x / bounds.width) - .5) * 6;
+          card.style.setProperty('--mx', `${x}px`);
+          card.style.setProperty('--my', `${y}px`);
+          card.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+          card.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+        };
+
+        card.addEventListener('pointermove', (event) => {
+          point = event;
+          if (!frame) frame = requestAnimationFrame(paint);
+        }, { passive: true });
+        card.addEventListener('pointerleave', () => {
+          point = undefined;
+          card.style.setProperty('--rx', '0deg');
+          card.style.setProperty('--ry', '0deg');
+          card.style.setProperty('--mx', '50%');
+          card.style.setProperty('--my', '50%');
+        });
+      });
+    }
+  </script>
 </body>
 </html>

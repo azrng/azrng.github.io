@@ -104,6 +104,20 @@ h1 {
 }
 .energy-reading { font: 15px/1.25 Consolas, monospace; letter-spacing: -.04em; }
 .energy-reading b { color: #ffda98; font-size: 22px; }
+.challenge {
+  display: none; align-items: baseline; gap: 10px; color: #fff8df;
+  font-size: 11px; letter-spacing: .1em; white-space: nowrap;
+}
+.theatre:is([data-phase="swim"], [data-phase="mature"]) .challenge { display: flex; }
+.challenge-label { color: #c0dcd5; }
+.challenge strong { color: #ffda98; font: 500 20px/1 "Consolas", monospace; letter-spacing: -.06em; }
+.challenge small { color: #b2d3cb; font-size: 10px; letter-spacing: .06em; }
+.challenge.is-new { animation: challengePop .45s cubic-bezier(.2,.8,.2,1); }
+@keyframes challengePop {
+  0% { transform: scale(1); }
+  42% { color: #fff; transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
 .theatre[data-ending="star"] .dive-button { background: #ffe1a4; color: #1c3f51; }
 .theatre[data-ending="star"] .hold-ring { background: #1c3f51; }
 .theatre[data-ending="star"] .english-title { color: #ffda98; }
@@ -141,6 +155,10 @@ h1 {
   .pearls i:nth-child(3n+1):not(:first-child) { margin-left: 3px; }
   .energy-reading { font-size: 12px; }
   .energy-reading b { font-size: 18px; }
+  .challenge { gap: 6px; font-size: 10px; letter-spacing: .04em; }
+  .challenge strong { font-size: 17px; }
+  .challenge small { font-size: 9px; }
+  .challenge { position: absolute; left: 0; bottom: calc(100% + 10px); }
   .intro { top: max(13.3%, 83px); left: var(--page-x); }
   .english-title { font-size: clamp(19px, 5vw, 29px); margin: 0 0 6px 2px; gap: 9px; }
   .ink-line { width: 24px; }
@@ -171,4 +189,7 @@ h1 {
   .dive-button { height: 36px; margin-top: 8px; }
   .instruments { bottom: 13px; padding-bottom: 8px; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; }
+  .challenge.is-new { animation: none; }
+}

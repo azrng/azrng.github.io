@@ -8,11 +8,14 @@
   const still=document.getElementById("still");
   const guide=document.getElementById("guide"),meter=theatre.querySelector(".energy");
   const energyValue=document.getElementById("energy-value"),pearls=theatre.querySelector(".pearls");
+  const challenge=document.getElementById("challenge");
+  const challengeTime=document.getElementById("challenge-time");
+  const challengeBest=document.getElementById("challenge-best");
   const title=document.getElementById("title"),chapter=document.getElementById("chapter");
   const total=Number(meter.getAttribute("aria-valuemax"));
   for(let i=0;i<total;i++)pearls.append(document.createElement("i"));
   const text={
-    surface:["长按入水，画圈引鱼，松手变身。","长按潜水",0],
+    surface:["长按入水，画圈引鱼，尽量在 12 秒内集齐 9 条并刷新最佳用时。","长按潜水",0],
     dive:["看水里的倒影，尾巴先动了。","正在潜入",0],
     swim:["绕金鱼画圈，松手出水。","松手出水",1],
     breach:["跟着尾鳍，看她破水而出。","正在出水",2],
@@ -23,11 +26,39 @@
   let lastFrame=0,frameId=0,offline=false,drawnDepth="",lastKeyRelease=0;
   let breachArtState="idle";
   let displayedCount=-1;
+  let roundTime=0,lastRoundCount=0,bestTime=null;
+  const bestKey="azrng-tidal-best-time";
+
+  try {
+    const stored=Number(localStorage.getItem(bestKey));
+    if(Number.isFinite(stored)&&stored>0)bestTime=stored;
+  } catch {}
+
+  function renderChallenge(seconds=roundTime) {
+    if(!challengeTime)return;
+    challengeTime.textContent=Math.max(0,seconds).toFixed(1)+"s";
+    challengeBest.textContent=bestTime?"最佳 "+bestTime.toFixed(1)+"s":"最佳 --";
+  }
+
+  function flashChallenge() {
+    if(!challenge)return;
+    challenge.classList.remove("is-new");
+    void challenge.offsetWidth;
+    challenge.classList.add("is-new");
+  }
+
+  function saveBestIfNeeded(count) {
+    if(demo||count!==total||roundTime<=0)return;
+    if(bestTime!==null&&roundTime>=bestTime)return;
+    bestTime=roundTime;
+    try { localStorage.setItem(bestKey,String(bestTime)); } catch {}
+  }
 
   function updateEnergy() {
     const {count,tier}=stage.shoal;
     if(count===displayedCount)return;
     displayedCount=count;
+    if(count>lastRoundCount){lastRoundCount=count;flashChallenge();}
     energyValue.textContent=count;
     meter.setAttribute("aria-valuenow",count);
     for(let i=0;i<total;i++)pearls.children[i].classList.toggle("lit",i<count);
@@ -40,6 +71,7 @@
   }
 
   function setPhase(next){
+    if(phase==="swim"&&next!=="swim")roundTime=Math.max(0,(performance.now()-phaseStart)/1000);
     phase=next;age=0;phaseStart=performance.now();theatre.dataset.phase=next;stage.enter(next);
     const [hint,label,index]=text[next];
     instruction.textContent=hint;diveLabel.textContent=label;
@@ -49,19 +81,21 @@
       title.textContent="大肥鱼";chapter.textContent="Tidal Shift";
     }
     if(next==="swim"){
+      roundTime=0;lastRoundCount=0;renderChallenge(0);
       displayedCount=-1;
       updateEnergy();
     }
     if(next==="mature"){
+      saveBestIfNeeded(count);renderChallenge(roundTime);
       theatre.dataset.ending=["tide","gold","star"][tier];
       if(tier===2){
         title.textContent="鲸跃";chapter.textContent="Starry Tide";
-        instruction.textContent="集齐 9 条金鱼，遇见了星海巨鲸。";
+        instruction.textContent="集齐 9 条金鱼，遇见了星海巨鲸。本轮 "+roundTime.toFixed(1)+" 秒。";
       }else if(tier===1){
         title.textContent="逐浪";chapter.textContent="Golden Tide";
-        instruction.textContent="引来 "+count+" 条金鱼，集齐 9 条可唤醒巨鲸。";
+        instruction.textContent="引来 "+count+" 条金鱼，集齐 9 条可唤醒巨鲸。本轮 "+roundTime.toFixed(1)+" 秒。";
       }else{
-        instruction.textContent="引来 "+count+" 条金鱼，圈住 3 条可解锁伴游。";
+        instruction.textContent="引来 "+count+" 条金鱼，圈住 3 条可解锁伴游。本轮 "+roundTime.toFixed(1)+" 秒。";
       }
     }
     steps.forEach((step,i)=>{if(i===index)step.setAttribute("aria-current","step");else step.removeAttribute("aria-current");});
@@ -205,6 +239,7 @@
     }
     stage.paint(dt,phase,age,demo);
     if(phase==="swim"&&!releaseQueued)updateEnergy();
+    if(phase==="swim"&&!releaseQueued)renderChallenge((now-phaseStart)/1000);
     const nextTone=stage.dive>.54||stage.ocean.uniforms.uNight.value>.45?"dark":"light";
     if(theatre.dataset.tone!==nextTone)theatre.dataset.tone=nextTone;
     const reading=stage.depth.toFixed(1);
