@@ -86,11 +86,14 @@ order: 10
 - [dotnet/skills](https://github.com/dotnet/skills/)
 - [langchain-ai/langchain](https://github.com/langchain-ai/langchain)
 - [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph)
+- [kling45-anime-director - 可灵 4.5 二维/2.5D 动漫导演提示词 Skill](https://github.com/nuyoah-ai-works/kling45-anime-director)
 - [nbl-superpowers](https://github.com/icefrag/nbl-superpowers)
+- [oh-story - 网文写作 Agent Skill 包：扫榜、拆文、大纲连载、去AI味、封面](https://github.com/zenstory-ai/oh-story)
 - [skills-pua](https://github.com/tanweai/pua)
 - [skills-web-access](https://github.com/eze-is/web-access)
 - [superpowers-openspec-team-skills](https://github.com/SYZ-Coder/superpowers-openspec-team-skills/blob/main/README.cn.md)
 - [taste-skill](https://github.com/Leonxlnx/taste-skill)
+- [wewrite - 公众号内容全流程 Skill：抓热点、选题、写作、审稿到草稿箱](https://github.com/imraywang/wewrite)
 - [专为中国用户优化的Skills社区](https://skillhub.tencent.com/)
 
 ### AI 应用与生图
@@ -111,7 +114,10 @@ order: 10
 
 ### 小红书创作
 - [Agent-Reach - 让 Agent 搜索小红书、X、YouTube、B站，收集热点和选题线索](https://github.com/Panniantong/Agent-Reach)
+- [viral-topic-distill - 爆款选题蒸馏：搜各平台爆款与热评，一键出带依据的选题](https://github.com/lonely-dance-lab/viral-topic-distill)
 - [xiaohongshu-ops-skill - 小红书运营助手：拆爆款、选题、创作、复盘](https://github.com/Xiangyu-CAS/xiaohongshu-ops-skill)
 - [xhs-visual-director-skill - 小红书视觉导演：封面设计、逐页视觉方案与图像提示词](https://github.com/ziguishian/xhs-visual-director-skill)
+- [RedInk - 一句话生成小红书图文：大纲、封面、内页配图与文案全套](https://github.com/HisMax/RedInk)
 - [baoyu-xhs-images - 把文章拆成小红书图文卡片（宝玉 baoyu-skills 系列）](https://github.com/JimLiu/baoyu-skills)
 - [xiaohongshu-mcp - 连接支持 MCP 的 AI 客户端，辅助完成小红书发布](https://github.com/xpzouying/xiaohongshu-mcp)
+- [AiToEarn - 开源 AI 内容营销 Agent：多平台内容发布与变现](https://github.com/yikart/AiToEarn)
