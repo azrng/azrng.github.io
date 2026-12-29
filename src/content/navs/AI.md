@@ -90,6 +90,7 @@ order: 10
 - [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph)
 - [kling45-anime-director - 可灵 4.5 二维/2.5D 动漫导演提示词 Skill](https://github.com/nuyoah-ai-works/kling45-anime-director)
 - [nbl-superpowers](https://github.com/icefrag/nbl-superpowers)
+- [oh-my-ppt - 本地优先的 AI PPT 生成与编辑工具：描述需求即生成可编辑 HTML 幻灯片，支持 PPTX 导入导出、176 版式与 100+ 风格](https://github.com/arcsin1/oh-my-ppt)
 - [oh-story - 网文写作 Agent Skill 包：扫榜、拆文、大纲连载、去AI味、封面](https://github.com/zenstory-ai/oh-story)
 - [skills-pua](https://github.com/tanweai/pua)
 - [skills-web-access](https://github.com/eze-is/web-access)
