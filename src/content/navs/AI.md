@@ -43,7 +43,6 @@ order: 10
 - [Sleek Design - AI 应用设计课程](https://sleek.design/pricing)
 - [TrendForge - 发现热门开源项目](https://trendforge.devlive.top/)
 - [今日热榜官网](https://tophub.today/)
-- [让生产力加倍的 ChatGPT 快捷指令](https://ai.easy-dotnet.com/cn)
 
 ### Agent 开发
 - [29-调用大模型_MessagesPlaceholder的使用](https://www.bilibili.com/video/BV1ZppNzHEY4?spm_id_from=333.788.player.switch&vd_source=0a3cc07b87a63e3c53d4132b6ce1a83c&p=67)
@@ -72,33 +71,6 @@ order: 10
 - [快速入门 - 构建最小的 .NET AI RAG 应用程序](https://learn.microsoft.com/zh-cn/dotnet/ai/quickstarts/build-vector-search-app?tabs=azd&pivots=openai)
 - [语义内核简介 | Microsoft Learn](https://learn.microsoft.com/zh-cn/semantic-kernel/overview/)
 
-### AI 仓库与 Skills
-- [00_claude_skills](https://github.com/Freddy-CHEN-ux/00_claude_skills/tree/main/skills)
-- [Claude Plugins](https://claude.com/plugins/)
-- [KoalaWiki](https://gitee.com/mirrors/OpenDeepWiki/blob/main/src/KoalaWiki/Program.cs)
-- [OpenCowork](https://github.com/AIDotNet/OpenCowork)
-- [OpenSpec](https://github.com/Fission-AI/OpenSpec)
-- [Superpowers - Claude Skills 合集](https://github.com/obra/superpowers)
-- [ai-money-maker-handbook - AI 副业赚钱信息差与避坑经验合集](https://github.com/XiaomingX/ai-money-maker-handbook)
-- [ai-novel-generator](https://gitee.com/dabaiyun/ai-novel-generator)
-- [awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills)
-- [claude skills](https://github.com/anthropics/skills)
-- [agent_skills - Jane Street 开源的 Agent Skills 合集：核心是 5KB Markdown 的 socratic-tutor 苏格拉底式教学协议，只提问不给答案](https://github.com/janestreet/agent_skills)
-- [claude-plugins-official](https://github.com/anthropics/claude-plugins-official)
-- [dotnet/skills](https://github.com/dotnet/skills/)
-- [langchain-ai/langchain](https://github.com/langchain-ai/langchain)
-- [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph)
-- [kling45-anime-director - 可灵 4.5 二维/2.5D 动漫导演提示词 Skill](https://github.com/nuyoah-ai-works/kling45-anime-director)
-- [nbl-superpowers](https://github.com/icefrag/nbl-superpowers)
-- [oh-my-ppt - 本地优先的 AI PPT 生成与编辑工具：描述需求即生成可编辑 HTML 幻灯片，支持 PPTX 导入导出、176 版式与 100+ 风格](https://github.com/arcsin1/oh-my-ppt)
-- [oh-story - 网文写作 Agent Skill 包：扫榜、拆文、大纲连载、去AI味、封面](https://github.com/zenstory-ai/oh-story)
-- [skills-pua](https://github.com/tanweai/pua)
-- [skills-web-access](https://github.com/eze-is/web-access)
-- [superpowers-openspec-team-skills](https://github.com/SYZ-Coder/superpowers-openspec-team-skills/blob/main/README.cn.md)
-- [taste-skill](https://github.com/Leonxlnx/taste-skill)
-- [wewrite - 公众号内容全流程 Skill：抓热点、选题、写作、审稿到草稿箱](https://github.com/imraywang/wewrite)
-- [专为中国用户优化的Skills社区](https://skillhub.tencent.com/)
-
 ### AI 应用与生图
 - [Cline Dashboard](https://app.cline.bot/dashboard)
 - [GitHub 副驾驶 ·您的 AI 结对程序员](https://github.com/features/copilot/plans?cft=copilot_li.features_copilot)
@@ -115,12 +87,3 @@ order: 10
 - [深度维基 DeepWiki](https://deepwiki.com/)
 - [Graphify - 把代码库、文档、PDF、SQL 数据库整合成可交互的知识图谱](https://github.com/Graphify-Labs/graphify)
 
-### 小红书创作
-- [Agent-Reach - 让 Agent 搜索小红书、X、YouTube、B站，收集热点和选题线索](https://github.com/Panniantong/Agent-Reach)
-- [viral-topic-distill - 爆款选题蒸馏：搜各平台爆款与热评，一键出带依据的选题](https://github.com/lonely-dance-lab/viral-topic-distill)
-- [xiaohongshu-ops-skill - 小红书运营助手：拆爆款、选题、创作、复盘](https://github.com/Xiangyu-CAS/xiaohongshu-ops-skill)
-- [xhs-visual-director-skill - 小红书视觉导演：封面设计、逐页视觉方案与图像提示词](https://github.com/ziguishian/xhs-visual-director-skill)
-- [RedInk - 一句话生成小红书图文：大纲、封面、内页配图与文案全套](https://github.com/HisMax/RedInk)
-- [baoyu-xhs-images - 把文章拆成小红书图文卡片（宝玉 baoyu-skills 系列）](https://github.com/JimLiu/baoyu-skills)
-- [xiaohongshu-mcp - 连接支持 MCP 的 AI 客户端，辅助完成小红书发布](https://github.com/xpzouying/xiaohongshu-mcp)
-- [AiToEarn - 开源 AI 内容营销 Agent：多平台内容发布与变现](https://github.com/yikart/AiToEarn)
