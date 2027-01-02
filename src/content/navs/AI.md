@@ -51,6 +51,8 @@ order: 10
 - [29-调用大模型_MessagesPlaceholder的使用](https://www.bilibili.com/video/BV1ZppNzHEY4?spm_id_from=333.788.player.switch&vd_source=0a3cc07b87a63e3c53d4132b6ce1a83c&p=67)
 - [Agent Framework 系列｜基础篇（30讲）](https://mp.weixin.qq.com/s/3w6IKNlXmt6ucMUX6n7FMw)
 - [Agent-Framework-Samples](https://github.com/microsoft/agent-framework-samples)
+- [SkillEvaluator - NVIDIA 的 Agent Skills 多层评测框架：质量门、安全扫描、语义重叠检测与实机行为评测](https://github.com/NVIDIA/SkillEvaluator)
+- [SkillOpt - 微软的 Agent Skills 文本空间优化器：轨迹驱动编辑为冻结 LLM 训练可复用自然语言技能，产出可部署的 best_skill.md](https://github.com/microsoft/SkillOpt)
 - [Microsoft Agent Framework 快速入门](https://learn.microsoft.com/zh-cn/agent-framework/tutorials/quick-start?pivots=programming-language-csharp)
 - [ai-agents-for-beginners](https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/README.md)
 - [深入理解 AI Agent](https://bojieli.github.io/ai-agent-book/)
